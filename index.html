@@ -25,6 +25,44 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+  <script>
+(function () {
+    function enviarAltura() {
+        const altura = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+        );
+
+        window.parent.postMessage({
+            tipo: 'cmedicina-altura-painel',
+            altura: altura
+        }, '*');
+    }
+
+    // Ao carregar
+    window.addEventListener('load', enviarAltura);
+
+    // Ao redimensionar
+    window.addEventListener('resize', enviarAltura);
+
+    // Observa mudanças no conteúdo:
+    // filtros, cartões, "ver mais", carregamento da planilha etc.
+    const observer = new MutationObserver(function () {
+        setTimeout(enviarAltura, 100);
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true
+    });
+
+    // Reforços após carregamento dos dados
+    setTimeout(enviarAltura, 500);
+    setTimeout(enviarAltura, 1500);
+    setTimeout(enviarAltura, 3000);
+})();
+</script>
 body{
   margin:0;
   color:var(--texto);
