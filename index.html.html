@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Protótipo de painel do Corpo Docente do Curso de Medicina da Universidade Federal de Rondônia.">
+<title>Corpo Docente | Medicina UNIR</title>
+<style>
+:root {
+  --verde-950:#082f24;
+  --verde-900:#0b3d2e;
+  --verde-800:#12533f;
+  --verde-700:#19654e;
+  --verde-100:#e8f3ee;
+  --dourado-600:#a77c1f;
+  --dourado-500:#c49a36;
+  --dourado-300:#dfc47f;
+  --creme:#fbfaf6;
+  --branco:#ffffff;
+  --texto:#1f2933;
+  --muted:#68737d;
+  --linha:#dfe6e2;
+  --sombra:0 12px 28px rgba(8,47,36,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--texto);
+  background:
+    radial-gradient(circle at top right, rgba(196,154,54,.11), transparent 27rem),
+    linear-gradient(180deg,#f7faf8 0%,#f4f7f5 100%);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+a{color:inherit}
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(118deg,var(--verde-950) 0%,var(--verde-900) 58%,var(--verde-800) 100%);
+  color:#fff;
+  border-bottom:5px solid var(--dourado-500);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;border-radius:50%;
+  right:-150px;top:-220px;
+  border:70px solid rgba(223,196,127,.08);
+}
+.hero-inner{max-width:1180px;margin:auto;padding:54px 24px 48px;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  color:#f2ddb0;text-transform:uppercase;font-size:.78rem;font-weight:800;
+  letter-spacing:.14em;margin-bottom:12px;
+}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--dourado-500)}
+.hero h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.15rem,5vw,4rem);font-weight:700;line-height:1.03}
+.hero p{max-width:760px;margin:18px 0 0;color:#d8e7e0;font-size:1.03rem;line-height:1.65}
+.wrap{max-width:1180px;margin:auto;padding:0 24px 58px}
+.kpis{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin-top:-25px;position:relative;z-index:2
+}
+.kpi{
+  background:#fff;border:1px solid var(--linha);border-radius:16px;padding:20px;
+  box-shadow:var(--sombra)
+}
+.kpi .num{font-family:Georgia,"Times New Roman",serif;color:var(--verde-900);font-size:2.2rem;font-weight:700;line-height:1}
+.kpi .label{margin-top:7px;color:var(--muted);font-size:.83rem;font-weight:750;text-transform:uppercase;letter-spacing:.055em}
+.panel{
+  margin-top:24px;background:rgba(255,255,255,.92);border:1px solid var(--linha);
+  box-shadow:var(--sombra);border-radius:var(--radius);padding:20px;
+  backdrop-filter:blur(5px)
+}
+.searchrow{display:grid;grid-template-columns:minmax(260px,2fr) 1fr 1fr auto;gap:12px}
+.field label{display:block;font-size:.75rem;font-weight:800;color:var(--verde-900);margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+input,select,button{
+  width:100%;min-height:44px;border:1px solid #ccd8d2;border-radius:12px;
+  padding:0 13px;background:#fff;font:inherit;color:var(--texto)
+}
+input:focus,select:focus{outline:3px solid rgba(196,154,54,.18);border-color:var(--dourado-500)}
+button{width:auto;cursor:pointer;font-weight:750;background:var(--verde-900);color:#fff;border-color:var(--verde-900);padding:0 18px;align-self:end}
+button:hover{background:var(--verde-800)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:21px 2px 13px}
+.resultados{font-size:.92rem;color:var(--muted)}
+.resultados strong{color:var(--verde-900)}
+.sort{width:auto;min-width:175px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+  background:#fff;border:1px solid var(--linha);border-radius:17px;overflow:hidden;
+  display:flex;flex-direction:column;min-height:300px;box-shadow:0 7px 20px rgba(8,47,36,.045);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 13px 30px rgba(8,47,36,.10);border-color:#c8d7cf}
+.card-head{display:flex;gap:13px;padding:19px 19px 14px;border-top:4px solid var(--dourado-500)}
+.avatar{
+  flex:0 0 48px;width:48px;height:48px;border-radius:14px;
+  display:grid;place-items:center;background:linear-gradient(135deg,var(--verde-900),var(--verde-700));
+  color:#fff;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.05rem;
+  border:2px solid #e7d8ae
+}
+.name{margin:0;color:var(--verde-950);font-family:Georgia,"Times New Roman",serif;font-size:1.09rem;line-height:1.23}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:.72rem;font-weight:750;padding:4px 8px;border-radius:999px;background:var(--verde-100);color:var(--verde-800)}
+.tag.gold{background:#f8efd8;color:#7b5a16}
+.card-body{padding:0 19px 15px;flex:1}
+.section-label{margin:3px 0 8px;font-size:.72rem;font-weight:850;color:#6a725f;text-transform:uppercase;letter-spacing:.07em}
+.disciplinas{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.disciplinas li{position:relative;padding-left:14px;font-size:.84rem;line-height:1.38;color:#44515a}
+.disciplinas li:before{content:"";position:absolute;left:0;top:.52em;width:5px;height:5px;border-radius:50%;background:var(--dourado-500)}
+.empty{font-size:.84rem;color:#8a939a;font-style:italic}
+.more{margin-top:8px;border:0;background:none;color:var(--verde-700);padding:0;min-height:auto;font-size:.8rem;text-decoration:underline;width:auto}
+.card-actions{display:flex;gap:8px;padding:14px 19px 18px;border-top:1px solid #edf1ef}
+.action{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;
+  text-decoration:none;border:1px solid #cedbd5;border-radius:10px;padding:0 11px;
+  font-size:.8rem;font-weight:800;color:var(--verde-800);background:#fff
+}
+.action:hover{border-color:var(--dourado-500);background:#fffaf0}
+.action.primary{background:var(--verde-900);border-color:var(--verde-900);color:#fff}
+.action.disabled{color:#92999e;background:#f5f7f6;pointer-events:none}
+.no-results{display:none;padding:58px 22px;text-align:center;background:#fff;border:1px dashed #cbd6d1;border-radius:16px;color:var(--muted)}
+.footer-note{
+  margin:28px 0 0;padding:17px 20px;border-left:4px solid var(--dourado-500);
+  background:#fff;border-radius:0 12px 12px 0;color:#5f696f;font-size:.83rem;line-height:1.55
+}
+.footer-note strong{color:var(--verde-900)}
+@media(max-width:970px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .searchrow{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .hero-inner{padding:42px 18px 42px}
+  .wrap{padding-left:14px;padding-right:14px}
+  .kpis{grid-template-columns:1fr 1fr;gap:9px}
+  .kpi{padding:15px}
+  .grid{grid-template-columns:1fr}
+  .searchrow{grid-template-columns:1fr}
+  button{width:100%}
+  .toolbar{align-items:flex-start;flex-direction:column}
+  .sort{width:100%}
+}
+
+.syncbar{
+  margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 15px;background:#fff;border:1px solid var(--linha);border-radius:13px;
+  color:var(--muted);font-size:.82rem
+}
+.syncbar>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.syncdot{width:9px;height:9px;border-radius:50%;background:#b18b2f;box-shadow:0 0 0 4px rgba(196,154,54,.12)}
+.syncdot.ok{background:#2f7d57;box-shadow:0 0 0 4px rgba(47,125,87,.12)}
+.syncdot.error{background:#a64b45;box-shadow:0 0 0 4px rgba(166,75,69,.12)}
+.syncbutton{width:auto;min-height:36px;padding:0 13px;font-size:.78rem}
+.syncbutton:disabled{opacity:.55;cursor:wait}
+#synctime{color:#8b949a}
+@media(max-width:640px){
+  .syncbar{align-items:stretch;flex-direction:column}
+  .syncbutton{width:100%}
+}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Universidade Federal de Rondônia</div>
+    <h1>Corpo Docente</h1>
+    <p>Curso de Medicina — Campus de Porto Velho. Consulte o quadro docente, titulação, regime de trabalho, componentes curriculares e Currículo Lattes.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpis" aria-label="Indicadores do corpo docente">
+    <div class="kpi"><div class="num" id="kpiTotal">—</div><div class="label">Docentes cadastrados</div></div>
+    <div class="kpi"><div class="num" id="kpiDoutores">—</div><div class="label">Doutorado</div></div>
+    <div class="kpi"><div class="num" id="kpiDE">—</div><div class="label">Dedicação exclusiva</div></div>
+    <div class="kpi"><div class="num" id="kpiComponentes">—</div><div class="label">Componentes cadastrados</div></div>
+  </section>
+
+  <section class="panel" aria-label="Filtros do corpo docente">
+    <div class="searchrow">
+      <div class="field">
+        <label for="busca">Buscar</label>
+        <input id="busca" type="search" placeholder="Nome, disciplina, titulação..." autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="titulacao">Titulação</label>
+        <select id="titulacao">
+          <option value="">Todas</option>
+          <option value="Doutorado">Doutorado</option>
+<option value="Especialista">Especialista</option>
+<option value="Especialização">Especialização</option>
+<option value="Mestrado">Mestrado</option>
+<option value="Residência Médica">Residência Médica</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="regime">Regime de trabalho</label>
+        <select id="regime">
+          <option value="">Todos</option>
+          <option value="Dedicação Exclusiva">Dedicação Exclusiva</option>
+<option value="T 20">T 20</option>
+<option value="T 40">T 40</option>
+<option value="T40">T40</option>
+        </select>
+      </div>
+      <button id="limpar" type="button">Limpar filtros</button>
+    </div>
+  </section>
+
+
+  <div class="syncbar" id="syncbar">
+    <div>
+      <span class="syncdot" id="syncdot"></span>
+      <strong id="syncstatus">Carregando dados da planilha...</strong>
+      <span id="synctime"></span>
+    </div>
+    <button class="syncbutton" id="atualizarDados" type="button">↻ Atualizar dados</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="resultados" id="resultados"></div>
+    <select class="sort" id="ordenacao" aria-label="Ordenar docentes">
+      <option value="az">Nome: A–Z</option>
+      <option value="za">Nome: Z–A</option>
+      <option value="titulacao">Titulação</option>
+    </select>
+  </div>
+
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <section class="no-results" id="semResultados">
+    <strong>Nenhum docente encontrado.</strong><br>
+    Ajuste os filtros ou tente outro termo de busca.
+  </section>
+
+  <aside class="footer-note">
+    <strong>Versão dinâmica.</strong> Os dados são consultados no Google Sheets por meio de um Google Apps Script público.
+    Matrícula/SIAPE não é incorporada ao painel. Para esta versão, somente endereços com domínio <code>@unir.br</code>
+    são exibidos como contato público. Na versão conectada ao Google Sheets, recomenda-se manter uma coluna específica de “E-mail público”.
+  </aside>
+</main>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyG9tjMbZbKbZ1Io7Mfk2XEBPJHLGGKaxF-0v9B5ZLTqaISMVt8hi0iZrOZeYyExRsO/exec';
+const FALLBACK_DOCENTES = [{"nome": "Alber Pessoa de Figueiredo", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/7246572703532106", "email": "alberpessoa@unir.br"}, {"nome": "Alexandre Leite de Carvalho", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/5205574919948596", "email": "alexleite@unir.br"}, {"nome": "Ana Ellen de Queiroz Santiago", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/8078969063032908", "email": "ana.santiago@unir.br"}, {"nome": "Ana Karoline Nóbrega Cavalcanti", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": [], "lattes": "", "email": ""}, {"nome": "Andonai Krauze de França", "titulacao": "Doutorado", "regime": "Dedicação Exclusiva", "disciplinas": [], "lattes": "http://lattes.cnpq.br/0325134694482937", "email": "andonai@unir.br"}, {"nome": "André Luís Petermann", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": ["SAÚDE DO ADULTO III - 80h", "CIÊNCIAS SOCIAIS APLICADAS - 60h"], "lattes": "http://lattes.cnpq.br/9337785347981208", "email": "petermann@unir.br"}, {"nome": "Andrea Barbieri de Barros", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/7204262107515914", "email": "andreabb@unir.br"}, {"nome": "Andresa Tumelero", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/2618840344475082", "email": "andresa.tumelero@unir.br"}, {"nome": "Anita Sperandio Porto", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": ["PATOLOGIA SISTEMICA - 120h", "PATOLOGIA GERAL - 100h"], "lattes": "http://lattes.cnpq.br/5819668469537380", "email": "anita.porto@unir.br"}, {"nome": "Antonieta Ferreira Machado de Oliveira", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": ["INTERNATO I - PEDIATRIA - 300h", "SEMIOLOGIA I - 120h", "SEMIOLOGIA II - 120h", "SAÚDE DO ADULTO II - 80h"], "lattes": "http://lattes.cnpq.br/3209402957011632", "email": "antonietamachado@unir.br"}, {"nome": "Antonio Coutinho Neto", "titulacao": "Doutorado", "regime": "Dedicação Exclusiva", "disciplinas": ["HISTOFISIOLOGIA DOS SISTEMAS-APLICADO A MEDICINA I - 100h", "HISTOFISIOLOGIA DOS SISTEMAS-APLICADO A MEDICINA III - 60h"], "lattes": "http://lattes.cnpq.br/2544969941465695", "email": "antonio.neto@unir.br"}, {"nome": "Arlindo Gonzaga Branco Junior", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": ["EPIDEMIOLOGIA - 100h", "BIOESTATÍSTICA - 60h", "INFORMÁTICA MÉDICA - 40h", "INTERNATO II - MEDICINA DE FAMÍLIA E COMUNIDADE - 300h", "TUTORIA - 4º PERÍODO - 20h", "MÓDULO INTEGRATIVO V - 40h", "AÇÕES PROGRAMÁTICAS - 60h"], "lattes": "http://lattes.cnpq.br/3286105295450000", "email": "arlindo.gonzaga@unir.br"}, {"nome": "Atinelle Teles Novais Lemos", "titulacao": "Especialização", "regime": "T 20", "disciplinas": [], "lattes": "", "email": ""}, {"nome": "Carlos Alexandre Garção Ramagem", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/6518188977313289", "email": "carlos.ramagem@unir.br"}, {"nome": "Christian Collins Kuehn", "titulacao": "Doutorado", "regime": "Dedicação Exclusiva", "disciplinas": [], "lattes": "http://lattes.cnpq.br/6590442392256649", "email": "christian.collins@unir.br"}, {"nome": "Chrystiano de Campos Ferreira", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/6214396903315123", "email": "chrystiano.ferreira@unir.br"}, {"nome": "Cipriano Ferreira da Silva Junior", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": ["SAÚDE DO ADULTO III - 80h"], "lattes": "http://lattes.cnpq.br/8986452147499839", "email": "cipriano.ferreira@unir.br"}, {"nome": "Cleson Oliveira de Moura", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": ["INTERNATO I - MEDICINA DE FAMÍLIA E COMUNIDADE - 300h", "GESTÃO DOS SERVIÇOS DE SAÚDE - 80h", "INTRODUÇÃO AO SUS - 80h", "ATENÇÃO PRIMÁRIA A SAÚDE - 60h", "VIGILÂNCIA EM SAÚDE - 40h", "TUTORIA - 7º PERÍODO - 20h", "TUTORIA - 8º PERÍODO - 20h"], "lattes": "http://lattes.cnpq.br/3309450050995617", "email": "cleson@unir.br"}, {"nome": "Cristiane Czarnecki Mayorquim", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": ["HISTÓRIA DA MEDICINA - 40h", "TUTORIA - 4º PERÍODO - 20h", "INTERNATO II - MEDICINA DE FAMÍLIA E COMUNIDADE - 300h", "AÇÕES PROGRAMÁTICAS - 60h"], "lattes": "http://lattes.cnpq.br/3557735328788302", "email": "mayorquim@unir.br"}, {"nome": "Daniele Campos Fontes Neves", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": ["SAÚDE DO ADULTO I - 80h"], "lattes": "http://lattes.cnpq.br/6994240442627157", "email": "daniele.fontes@unir.br"}, {"nome": "Danilo Takemura Celloni", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/7492911948675921", "email": "danilo.celloni@unir.br"}, {"nome": "Eugênia de Castro e Silva", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": ["SAÚDE DO ADULTO I - 80h"], "lattes": "http://lattes.cnpq.br/2789370432414152", "email": "eugenia.castro@unir.br"}, {"nome": "Faiane Rodrigues de Sá Kriieger", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/6777044826252578", "email": "faiane.kriiger@unir.br"}, {"nome": "Fellipe Roland Pereira", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/9438101233287250", "email": ""}, {"nome": "Filipe Souza de Azevedo", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": ["INTERNATO I - PEDIATRIA - 300h", "INTERNATO II - PEDIATRIA - 300h", "SAÚDE DA CRIANÇA III - 100h"], "lattes": "http://lattes.cnpq.br/9801314498533747", "email": "filipe.souza@unir.br"}, {"nome": "Gabriele Bonfante Scarpa Vasconcelos", "titulacao": "Especialização", "regime": "T 20", "disciplinas": [], "lattes": "", "email": ""}, {"nome": "Gleicilaine Aparecida Sena Casseb", "titulacao": "Doutorado", "regime": "Dedicação Exclusiva", "disciplinas": ["EMBRIOLOGIA - 40h", "HISTOFISIOLOGIA DOS SISTEMAS-APLICADO A MEDICINA I - 100h", "HISTOFISIOLOGIA DOS SISTEMAS-APLICADO A MEDICINA II - 120h", "HISTOFISIOLOGIA DOS SISTEMAS-APLICADO A MEDICINA III - 60h"], "lattes": "http://lattes.cnpq.br/6821407875964159", "email": "gleicisena@unir.br"}, {"nome": "Graciela Fátima Lourenço Joca", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": ["SAÚDE DO ADULTO II - 80h", "SEMIOLOGIA I - 120h", "INTERNATO I - CLINICA MEDICA - 300h"], "lattes": "http://lattes.cnpq.br/2119877042552825", "email": "graciela.joca@unir.br"}, {"nome": "Hévila Tamar Rolim Lima", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/7412501130778659", "email": "hevilarolim@unir.br"}, {"nome": "Horacio Tamada", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/8903095499345972", "email": "hhtamada@unir.br"}, {"nome": "Ivanice Fernandes Barcellos Gemelli", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/9692281142128168", "email": "ivanice.gemelli@unir.br"}, {"nome": "Jandra Cibele Rodrigues de Abrantes P. Leite", "titulacao": "Doutorado", "regime": "T40", "disciplinas": ["INTRODUÇÃO AO SUS - 80h", "ATENÇÃO PRIMÁRIA A SAÚDE - 60h", "INTRODUTÓRIO À SAÚDE DA FAMÍLIA - 40h", "TUTORIA - 2º PERÍODO - 20h", "MÓDULO INTEGRATIVO II - 40h", "MÓDULO INTEGRATIVO III - 40h", "MÓDULO INTEGRATIVO IV - 40h"], "lattes": "http://lattes.cnpq.br/5668287631633606", "email": "jandra.cibele@unir.br"}, {"nome": "Janne Cavalcante Monteiro", "titulacao": "Doutorado", "regime": "Dedicação Exclusiva", "disciplinas": ["INTRODUÇÃO AO SUS - 80h", "INTRODUÇÃO À PESQUISA CIENTÍFICA - 60h", "ATENÇÃO PRIMÁRIA A SAÚDE - 60h", "VIGILÂNCIA EM SAÚDE - 40h", "MÓDULO INTEGRATIVO VI - 40h", "GESTÃO DOS SERVIÇOS DE SAÚDE - 80h", "INTRODUTÓRIO À SAÚDE DA FAMÍLIA - 40h", "FUNDAMENTOS DE SAÚDE DO TRABALHADOR - 60h"], "lattes": "http://lattes.cnpq.br/9817693608900183", "email": "jannemonteiro@unir.br"}, {"nome": "Joelly Athina Martins Rocha", "titulacao": "Especialização", "regime": "T 20", "disciplinas": [], "lattes": "", "email": ""}, {"nome": "José Carlos Couri", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/7941623665633825", "email": "jose.couri@unir.br"}, {"nome": "José Carlos Coutinho de Oliveira", "titulacao": "Especialização", "regime": "T 40", "disciplinas": [], "lattes": "http://lattes.cnpq.br/8173007310224356", "email": "jose.coutinho@unir.br"}, {"nome": "José Odair Ferrari", "titulacao": "Doutorado", "regime": "T 40", "disciplinas": [], "lattes": "http://lattes.cnpq.br/9706052157708759", "email": "jose.ferrari@unir.br"}, {"nome": "José Wilson Serbino Júnior", "titulacao": "Mestrado", "regime": "T 40", "disciplinas": [], "lattes": "http://lattes.cnpq.br/2549126487527880", "email": "serbinojr@unir.br"}, {"nome": "Juan Miguel Villalobos Salcedo", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/5978913916143327", "email": ""}, {"nome": "Juliana Pavan Zuliani Trench de Souza", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": ["IMUNOLOGIA MÉDICA - 60h"], "lattes": "http://lattes.cnpq.br/9093880214338747", "email": "juliana.zuliani@unir.br"}, {"nome": "Katia Regina Pena Schesquini", "titulacao": "Doutorado", "regime": "Dedicação Exclusiva", "disciplinas": ["SAÚDE DA CRIANÇA II - 100h", "SAÚDE DA MULHER I - 120h", "SAÚDE DA CRIANÇA I - 60h", "SAÚDE DA CRIANÇA III - 100h", "MÓDULO INTEGRATIVO VI - 40h", "TUTORIA - 6º PERÍODO - 20h"], "lattes": "http://lattes.cnpq.br/7311452994883299", "email": "katiaschesquini@unir.br"}, {"nome": "Keylla Nóbrega Bueno", "titulacao": "Especialista", "regime": "T 20", "disciplinas": ["MÓDULO INTEGRATIVO VIII - 40h"], "lattes": "http://lattes.cnpq.br/1503888686631829", "email": "keylla.bueno@unir.br"}, {"nome": "Leanara Amaro Rocha", "titulacao": "Especialização", "regime": "T 20", "disciplinas": [], "lattes": "", "email": ""}, {"nome": "Leonardo de Azevedo Calderón", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": ["BIOFÍSICA DE SISTEMAS - 40h", "BIOQUÍMICA FUNDAMENTAL - 60h"], "lattes": "http://lattes.cnpq.br/6910026933721706", "email": "calderon@unir.br"}, {"nome": "Luiz Henrique Gasparelo", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": ["EMERGÊNCIAS CLÍNICAS - 60h"], "lattes": "http://lattes.cnpq.br/1123620379476090", "email": "luiz.gasparelo@unir.br"}, {"nome": "Nakuxe Zaru Mendes da Rocha", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/7887422481013407", "email": "nakuxe@unir.br"}, {"nome": "Nidiane Dantas Reis Prado", "titulacao": "Doutorado", "regime": "T40", "disciplinas": ["FARMACOLOGIA I - 80h", "FARMACOLOGIA II - 60h", "BIOLOGIA CELULAR APLICADA A MEDICINA - 80h"], "lattes": "http://lattes.cnpq.br/8427178252945246", "email": "nidiane.prado@unir.br"}, {"nome": "Otino José de Araújo Freitas", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/7344440968794328", "email": "otinojaf@unir.br"}, {"nome": "Pamela Peres de Oliveira", "titulacao": "Especialização", "regime": "T 20", "disciplinas": [], "lattes": "", "email": ""}, {"nome": "Paulo Cezar Alves Pereira de Souza", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/7659364816627936", "email": ""}, {"nome": "Pedro Figueiredo Gama", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": [], "lattes": "", "email": ""}, {"nome": "Reginaldo Fernandes Lourenço", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/7834752988851652", "email": "reginaldo.lourenco@unir.br"}, {"nome": "Renato Roriz da Silva", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": ["INTERNATO I - CLINICA CIRURGICA - 300h", "CLINICA CIRÚRGICA I - 100h", "CLINICA CIRÚRGICA II - 120h", "MÓDULO INTEGRATIVO VI - 40h"], "lattes": "http://lattes.cnpq.br/6747941274803699", "email": "roriz-silva@unir.br"}, {"nome": "Rodolfo Luís Korte", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/1736751700554915", "email": "rlkorte@unir.br"}, {"nome": "Tarcia Lucena Bringhenti", "titulacao": "Residência Médica", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/0922666232377452", "email": "tarcia@unir.br"}, {"nome": "Thamy Yamashita Shibayama", "titulacao": "Doutorado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/2252040283211484", "email": "thamy@unir.br"}, {"nome": "Tiago Aires de Almeida Silva", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": [], "lattes": "http://lattes.cnpq.br/1951706429126575", "email": "tiago.a.almeida@unir.br"}, {"nome": "Valentina Barbosa da Silva", "titulacao": "Doutorado", "regime": "Dedicação Exclusiva", "disciplinas": [], "lattes": "http://lattes.cnpq.br/2863980595051586", "email": "valentina.barbosa@unir.br"}, {"nome": "Vinicius Ortigosa Nogueira", "titulacao": "Mestrado", "regime": "T 20", "disciplinas": ["INTRODUÇÃO AO SUPORTE BÁSICO DE VIDA - 60h", "EMERGÊNCIAS CLÍNICAS - 60h", "INTERNATO I - MEDICINA DE EMERGÊNCIA - 300h", "INTERNATO II - CLINICA MEDICA - 300h"], "lattes": "http://lattes.cnpq.br/0032238029834729", "email": "vinicius.nogueira@unir.br"}];
+let DOCENTES = [...FALLBACK_DOCENTES];
+
+const $ = (id) => document.getElementById(id);
+const busca = $("busca");
+const titulacao = $("titulacao");
+const regime = $("regime");
+const ordenacao = $("ordenacao");
+const grid = $("grid");
+const resultados = $("resultados");
+const semResultados = $("semResultados");
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+}
+function normaliza(s) {
+  return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+}
+function iniciais(nome) {
+  const p = nome.trim().split(/\s+/).filter(Boolean);
+  if (!p.length) return "MD";
+  return ((p[0][0] || "") + (p.length > 1 ? p[p.length-1][0] : "")).toUpperCase();
+}
+function renderDisciplinas(lista, idx) {
+  if (!lista.length) return '<div class="empty">Componentes curriculares não informados na base.</div>';
+  const visiveis = lista.slice(0,3);
+  const extras = lista.slice(3);
+  let html = '<ul class="disciplinas">' + visiveis.map(d => `<li>${escapeHtml(d)}</li>`).join("");
+  if (extras.length) {
+    html += extras.map(d => `<li class="extra extra-${idx}" hidden>${escapeHtml(d)}</li>`).join("");
+  }
+  html += "</ul>";
+  if (extras.length) {
+    html += `<button class="more" type="button" data-more="${idx}" data-open="0">Ver mais ${extras.length} componente${extras.length > 1 ? "s" : ""}</button>`;
+  }
+  return html;
+}
+function card(d, idx) {
+  const lattes = d.lattes
+    ? `<a class="action primary" href="${escapeHtml(d.lattes)}" target="_blank" rel="noopener noreferrer">Lattes ↗</a>`
+    : `<span class="action disabled">Lattes indisponível</span>`;
+  const email = d.email
+    ? `<a class="action" href="mailto:${escapeHtml(d.email)}">E-mail</a>`
+    : `<span class="action disabled">E-mail não publicado</span>`;
+  return `
+    <article class="card">
+      <div class="card-head">
+        <div class="avatar" aria-hidden="true">${iniciais(d.nome)}</div>
+        <div>
+          <h2 class="name">${escapeHtml(d.nome)}</h2>
+          <div class="tags">
+            ${d.titulacao ? `<span class="tag">${escapeHtml(d.titulacao)}</span>` : ""}
+            ${d.regime ? `<span class="tag gold">${escapeHtml(d.regime)}</span>` : ""}
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="section-label">Componentes curriculares</div>
+        ${renderDisciplinas(d.disciplinas, idx)}
+      </div>
+      <div class="card-actions">${lattes}${email}</div>
+    </article>`;
+}
+
+function atualizarIndicadores() {
+  const total = DOCENTES.length;
+  const doutores = DOCENTES.filter(d => normaliza(d.titulacao) === "doutorado").length;
+  const de = DOCENTES.filter(d => normaliza(d.regime).includes("dedicacao exclusiva")).length;
+  const componentes = new Set(
+    DOCENTES.flatMap(d => Array.isArray(d.disciplinas) ? d.disciplinas : [])
+      .map(x => String(x).trim())
+      .filter(Boolean)
+  ).size;
+
+  $("kpiTotal").textContent = total;
+  $("kpiDoutores").textContent = doutores;
+  $("kpiDE").textContent = de;
+  $("kpiComponentes").textContent = componentes;
+}
+
+function atualizarFiltros() {
+  const tituloAtual = titulacao.value;
+  const regimeAtual = regime.value;
+
+  const titulos = [...new Set(DOCENTES.map(d => d.titulacao).filter(Boolean))]
+    .sort((a,b) => a.localeCompare(b, "pt-BR"));
+  const regimes = [...new Set(DOCENTES.map(d => d.regime).filter(Boolean))]
+    .sort((a,b) => a.localeCompare(b, "pt-BR"));
+
+  titulacao.innerHTML = '<option value="">Todas</option>' +
+    titulos.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+  regime.innerHTML = '<option value="">Todos</option>' +
+    regimes.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+
+  if (titulos.includes(tituloAtual)) titulacao.value = tituloAtual;
+  if (regimes.includes(regimeAtual)) regime.value = regimeAtual;
+}
+
+function normalizarDocente(d) {
+  return {
+    nome: String(d?.nome ?? "").trim(),
+    titulacao: String(d?.titulacao ?? "").trim(),
+    regime: String(d?.regime ?? "").trim(),
+    disciplinas: Array.isArray(d?.disciplinas)
+      ? d.disciplinas.map(v => String(v).trim()).filter(Boolean)
+      : String(d?.disciplinas ?? "")
+          .split(",")
+          .map(v => v.trim())
+          .filter(Boolean),
+    lattes: String(d?.lattes ?? "").trim(),
+    email: String(d?.email ?? "").trim()
+  };
+}
+
+function formatarDataAtualizacao(valor) {
+  const d = valor ? new Date(valor) : new Date();
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleString("pt-BR", {
+    dateStyle: "short",
+    timeStyle: "short"
+  });
+}
+
+async function carregarDados(remoto = true) {
+  const botao = $("atualizarDados");
+  const dot = $("syncdot");
+  const status = $("syncstatus");
+  const hora = $("synctime");
+
+  botao.disabled = true;
+  dot.className = "syncdot";
+  status.textContent = remoto ? "Sincronizando com a planilha..." : "Usando dados locais...";
+  hora.textContent = "";
+
+  try {
+    const resposta = await fetch(SCRIPT_URL, {
+      method: "GET",
+      cache: "no-store",
+      redirect: "follow"
+    });
+
+    if (!resposta.ok) {
+      throw new Error(`HTTP ${resposta.status}`);
+    }
+
+    const payload = await resposta.json();
+    const lista = Array.isArray(payload) ? payload : payload.docentes;
+
+    if (!Array.isArray(lista)) {
+      throw new Error("Formato de resposta inesperado.");
+    }
+
+    const tratados = lista
+      .map(normalizarDocente)
+      .filter(d => d.nome);
+
+    if (!tratados.length) {
+      throw new Error("A API retornou uma lista vazia.");
+    }
+
+    DOCENTES = tratados;
+    atualizarFiltros();
+    atualizarIndicadores();
+    filtrar();
+
+    dot.className = "syncdot ok";
+    status.textContent = "Dados sincronizados com o Google Sheets";
+    hora.textContent = "• Atualizado em " +
+      formatarDataAtualizacao(payload?.atualizadoEm || new Date());
+  } catch (erro) {
+    console.error("Falha ao carregar Google Sheets:", erro);
+
+    DOCENTES = [...FALLBACK_DOCENTES];
+    atualizarFiltros();
+    atualizarIndicadores();
+    filtrar();
+
+    dot.className = "syncdot error";
+    status.textContent = "Não foi possível consultar a planilha; exibindo a última cópia local";
+    hora.textContent = "";
+  } finally {
+    botao.disabled = false;
+  }
+}
+
+function filtrar() {
+  const q = normaliza(busca.value);
+  let dados = DOCENTES.filter(d => {
+    const haystack = normaliza([d.nome,d.titulacao,d.regime,...d.disciplinas].join(" "));
+    return (!q || haystack.includes(q))
+      && (!titulacao.value || d.titulacao === titulacao.value)
+      && (!regime.value || d.regime === regime.value);
+  });
+
+  if (ordenacao.value === "za") dados.sort((a,b) => b.nome.localeCompare(a.nome,"pt-BR"));
+  else if (ordenacao.value === "titulacao") dados.sort((a,b) => (a.titulacao || "").localeCompare(b.titulacao || "","pt-BR") || a.nome.localeCompare(b.nome,"pt-BR"));
+  else dados.sort((a,b) => a.nome.localeCompare(b.nome,"pt-BR"));
+
+  grid.innerHTML = dados.map((d,i) => card(d,i)).join("");
+  resultados.innerHTML = `<strong>${dados.length}</strong> docente${dados.length === 1 ? "" : "s"} encontrado${dados.length === 1 ? "" : "s"}`;
+  semResultados.style.display = dados.length ? "none" : "block";
+  grid.style.display = dados.length ? "grid" : "none";
+
+  document.querySelectorAll("[data-more]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.more;
+      const aberto = btn.dataset.open === "1";
+      document.querySelectorAll(".extra-" + id).forEach(li => li.hidden = aberto);
+      btn.dataset.open = aberto ? "0" : "1";
+      btn.textContent = aberto ? "Ver mais componentes" : "Recolher componentes";
+    });
+  });
+}
+[busca,titulacao,regime,ordenacao].forEach(el => el.addEventListener("input", filtrar));
+$("limpar").addEventListener("click", () => {
+  busca.value = "";
+  titulacao.value = "";
+  regime.value = "";
+  ordenacao.value = "az";
+  filtrar();
+  busca.focus();
+});
+$("atualizarDados").addEventListener("click", () => carregarDados(true));
+atualizarFiltros();
+atualizarIndicadores();
+filtrar();
+carregarDados(true);
+</script>
+</body>
+</html>
