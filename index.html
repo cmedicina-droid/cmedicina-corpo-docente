@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR">f
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -149,7 +149,19 @@ button:hover{background:var(--verde-800)}
 .disciplinas li:before{content:"";position:absolute;left:0;top:.52em;width:5px;height:5px;border-radius:50%;background:var(--dourado-500)}
 .empty{font-size:.84rem;color:#8a939a;font-style:italic}
 .more{margin-top:8px;border:0;background:none;color:var(--verde-700);padding:0;min-height:auto;font-size:.8rem;text-decoration:underline;width:auto}
-.card-actions{display:flex;gap:8px;padding:14px 19px 18px;border-top:1px solid #edf1ef}
+.card-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:14px 19px 18px;
+  border-top:1px solid #edf1ef;
+}
+
+.email-link{
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  text-transform:none;
+}
 .action{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;
   text-decoration:none;border:1px solid #cedbd5;border-radius:10px;padding:0 11px;
@@ -324,8 +336,12 @@ function card(d, idx) {
     ? `<a class="action primary" href="${escapeHtml(d.lattes)}" target="_blank" rel="noopener noreferrer">Lattes ↗</a>`
     : `<span class="action disabled">Lattes indisponível</span>`;
   const email = d.email
-    ? `<a class="action" href="mailto:${escapeHtml(d.email)}">E-mail</a>`
-    : `<span class="action disabled">E-mail não publicado</span>`;
+  ? `<a
+       class="action email-link"
+       href="mailto:${escapeHtml(d.email)}"
+       title="Enviar e-mail para ${escapeHtml(d.email)}"
+     >${escapeHtml(d.email)}</a>`
+  : `<span class="action disabled">E-mail não publicado</span>`;
   return `
     <article class="card">
       <div class="card-head">
